@@ -1,15 +1,7 @@
 import Link from "next/link";
-import { SignIn } from "@clerk/nextjs";
-import { Sparkles } from "lucide-react";
-
-function isClerkConfigured(): boolean {
-  const key = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
-  return (
-    (key.startsWith("pk_test_") || key.startsWith("pk_live_")) &&
-    !key.includes("placeholder") &&
-    key.length > 20
-  );
-}
+import { ClerkLoaded, ClerkLoading, SignIn } from "@clerk/nextjs";
+import { Loader2, Sparkles } from "lucide-react";
+import { isClerkConfigured } from "@/lib/clerk-config";
 
 export default function SignInPage() {
   const clerkReady = isClerkConfigured();
@@ -17,12 +9,22 @@ export default function SignInPage() {
   return (
     <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-md flex-col items-center justify-center px-4 py-12">
       {clerkReady ? (
-        <SignIn
-          path="/sign-in"
-          routing="path"
-          signUpUrl="/sign-up"
-          fallbackRedirectUrl="/"
-        />
+        <>
+          <ClerkLoading>
+            <div className="flex w-full items-center justify-center rounded-2xl border bg-card p-10 text-sm text-muted-foreground shadow-sm">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <span>Loading sign-in form...</span>
+            </div>
+          </ClerkLoading>
+          <ClerkLoaded>
+            <SignIn
+              path="/sign-in"
+              routing="path"
+              signUpUrl="/sign-up"
+              fallbackRedirectUrl="/"
+            />
+          </ClerkLoaded>
+        </>
       ) : (
         <div className="w-full rounded-2xl border bg-card p-6 shadow-sm">
           <div className="mb-4 flex items-center gap-2">

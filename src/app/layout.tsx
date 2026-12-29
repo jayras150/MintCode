@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
+import { isClerkConfigured } from "@/lib/clerk-config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,35 +31,31 @@ const themeInitScript = `
 })();
 `;
 
-function isClerkConfigured(): boolean {
-  const key = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
-  return (
-    (key.startsWith("pk_test_") || key.startsWith("pk_live_")) &&
-    !key.includes("placeholder") &&
-    key.length > 20
-  );
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const appShell = (
+  const clerkReady = isClerkConfigured();
+
+  return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <Navbar />
-        {children}
+        {clerkReady ? (
+          <ClerkProvider>
+            <Navbar />
+            {children}
+          </ClerkProvider>
+        ) : (
+          <>
+            <Navbar />
+            {children}
+          </>
+        )}
       </body>
     </html>
   );
-
-  if (isClerkConfigured()) {
-    return <ClerkProvider>{appShell}</ClerkProvider>;
-  }
-
-  return appShell;
 }
