@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
       {
         error: {
           code: "UNAUTHORIZED",
-          message: "Silakan login terlebih dahulu sebelum membuat invoice pembayaran.",
+          message: "Please sign in before creating a payment invoice.",
           requestId,
         },
       },
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       {
         error: {
           code: "INVALID_JSON",
-          message: "Body request tidak valid.",
+          message: "Invalid request body.",
           requestId,
         },
       },
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       {
         error: {
           code: "VALIDATION_ERROR",
-          message: "productType tidak valid atau nominal top-up kurang dari Rp 50.000.",
+          message: "Invalid productType or top-up amount is below IDR 50,000.",
           requestId,
         },
       },
@@ -75,9 +75,9 @@ export async function POST(request: NextRequest) {
   );
 
   const labelMap = {
-    pro_monthly: "Langganan MintCode Pro (Bulanan)",
-    team_monthly: "Langganan MintCode Team (Bulanan)",
-    topup: `Top-Up Kredit MintCode (Rp ${amountIdr.toLocaleString("id-ID")})`,
+    pro_monthly: "MintCode Pro Subscription (Monthly)",
+    team_monthly: "MintCode Team Subscription (Monthly)",
+    topup: `MintCode Credit Top-Up (IDR ${amountIdr.toLocaleString("en-US")})`,
   } as const;
 
   try {
@@ -114,11 +114,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: {
-          code: "XENDIT_INVOICE_FAILED",
+          code: "PAYMENT_INVOICE_FAILED",
           message:
             err instanceof Error
               ? err.message
-              : "Gagal membuat invoice pembayaran Xendit.",
+              : "Failed to create payment invoice.",
           requestId,
         },
       },

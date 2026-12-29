@@ -92,7 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-6 text-center">
       <h1 className="text-4xl font-semibold tracking-tight">Starter Next.js Siap</h1>
-      <p className="mt-3 text-slate-600">Deskripsikan aplikasi yang ingin Anda bangun pada kotak prompt.</p>
+      <p className="mt-3 text-slate-600">Describe the app you want to build in the prompt box.</p>
     </main>
   );
 }
@@ -166,7 +166,7 @@ createRoot(document.getElementById("root")!).render(
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
       <div className="max-w-md rounded-2xl border bg-white p-8 text-center shadow-sm">
         <h1 className="text-2xl font-semibold text-slate-900">Starter React + Vite</h1>
-        <p className="mt-2 text-sm text-slate-600">Siap dikembangkan dengan prompt AI.</p>
+        <p className="mt-2 text-sm text-slate-600">Ready to build with AI prompts.</p>
       </div>
     </main>
   );
@@ -227,7 +227,7 @@ const title = "Starter Vue 3 + Vite";
   <main class="flex min-h-screen items-center justify-center bg-slate-50 p-6">
     <div class="rounded-2xl border bg-white p-8 text-center shadow-sm">
       <h1 class="text-2xl font-semibold text-slate-900">{{ title }}</h1>
-      <p class="mt-2 text-sm text-slate-600">Siap dikembangkan dengan Composition API.</p>
+      <p class="mt-2 text-sm text-slate-600">Ready to build with the Composition API.</p>
     </div>
   </main>
 </template>
@@ -333,7 +333,7 @@ const title = "Starter Vue 3 + Vite";
       {
         path: "app.js",
         content: `document.addEventListener("DOMContentLoaded", () => {
-  // Inisialisasi interaksi aplikasi
+  // Initialize app interactions
 });
 `,
       },

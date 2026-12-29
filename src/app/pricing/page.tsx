@@ -32,7 +32,7 @@ const PLANS: PlanCard[] = [
   {
     name: "Pro",
     priceLabel: "IDR 149,000–249,000",
-    subLabel: "/month (billed via Xendit)",
+    subLabel: "/month (secure local billing)",
     quota: "Monthly credits + 65-day rollover",
     limits: "Up to 50 projects · 250 MB/project",
     highlight: true,
@@ -48,7 +48,7 @@ const PLANS: PlanCard[] = [
   {
     name: "Team",
     priceLabel: "IDR 349,000",
-    subLabel: "/seat/month (billed via Xendit)",
+    subLabel: "/seat/month (secure local billing)",
     quota: "Per-seat credits + 1-year shared pool",
     limits: "Fair unlimited · 1 GB/project",
     ctaLabel: "Contact Sales",
@@ -66,14 +66,14 @@ export default function PricingPage() {
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <span className="inline-flex rounded-full border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-          IDR payments via Xendit (QRIS · Virtual Account · e-Wallet · Card)
+          Secure IDR payments (QRIS · Virtual Account · e-Wallet · Card)
         </span>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
           Pricing &amp; Quotas
         </h1>
         <p className="mt-3 text-sm text-muted-foreground sm:text-base">
           Transparent plans with server-enforced model access and credit limits.
-          Upgrade anytime with idempotent Xendit billing.
+          Upgrade anytime with secure, idempotent billing.
         </p>
       </div>
 
@@ -131,7 +131,7 @@ export default function PricingPage() {
             </ul>
 
             <Link
-              href={plan.name === "Free" ? "/" : "/chat/demo"}
+              href={plan.name === "Free" ? "/sign-up" : "/chat/demo"}
               className={`mt-6 inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-opacity hover:opacity-90 ${
                 plan.highlight
                   ? "bg-primary text-primary-foreground"
@@ -203,7 +203,7 @@ export default function PricingPage() {
       </section>
 
       <section className="mt-6 rounded-2xl border bg-muted/30 p-5 text-xs text-muted-foreground">
-        <p className="font-medium text-foreground">Credit Top-Ups (Xendit)</p>
+        <p className="font-medium text-foreground">Credit Top-Ups</p>
         <p className="mt-1">
           Starting from <strong>IDR 50,000</strong> via QRIS, Virtual Account,
           or e-Wallet. Top-up credits remain valid for 12 months from purchase

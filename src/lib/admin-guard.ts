@@ -48,7 +48,7 @@ export function adminNotFoundResponse() {
     {
       error: {
         code: "NOT_FOUND",
-        message: "Resource tidak ditemukan.",
+        message: "Resource not found.",
       },
     },
     { status: 404 }

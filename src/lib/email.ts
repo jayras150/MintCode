@@ -14,9 +14,9 @@ export interface SendEmailResult {
 }
 
 /**
- * Mengirim email transaksional via Resend REST API (tanpa dependensi eksternal).
- * Digunakan untuk notifikasi Xendit PAID/EXPIRED, peringatan kredit < 15%,
- * perubahan keamanan akun, dan pemberitahuan takedown proyek.
+ * Sends transactional emails via the Resend REST API (zero extra dependencies).
+ * Used for payment PAID/EXPIRED notifications, low-credit warnings (< 15%),
+ * account security updates, and project takedown notices.
  */
 export async function sendTransactionalEmail(
   input: SendEmailInput
@@ -27,7 +27,7 @@ export async function sendTransactionalEmail(
   if (!apiKey || !from) {
     return {
       sent: false,
-      reason: "RESEND_API_KEY atau RESEND_FROM_EMAIL belum dikonfigurasi.",
+      reason: "RESEND_API_KEY or RESEND_FROM_EMAIL is not configured.",
     };
   }
 
@@ -59,7 +59,7 @@ export async function sendTransactionalEmail(
   } catch (err) {
     return {
       sent: false,
-      reason: err instanceof Error ? err.message : "Gagal mengirim email.",
+      reason: err instanceof Error ? err.message : "Failed to send email.",
     };
   }
 }
@@ -70,21 +70,21 @@ export function buildPaymentStatusEmail(params: {
   amountIdr: number;
   externalId: string;
 }): SendEmailInput {
-  const formatted = `Rp ${params.amountIdr.toLocaleString("id-ID")}`;
+  const formatted = `IDR ${params.amountIdr.toLocaleString("en-US")}`;
   const isPaid = params.status === "PAID";
   return {
     to: params.to,
     subject: isPaid
-      ? `Pembayaran Diterima — ${formatted}`
-      : `Invoice Kedaluwarsa — ${params.externalId}`,
+      ? `Payment Received — ${formatted}`
+      : `Invoice Expired — ${params.externalId}`,
     html: `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
-      <h2>${isPaid ? "Pembayaran Xendit Berhasil" : "Invoice Xendit Kedaluwarsa"}</h2>
-      <p>ID Referensi: <strong>${params.externalId}</strong></p>
-      <p>Nominal: <strong>${formatted}</strong></p>
+      <h2>${isPaid ? "Payment Successful" : "Invoice Expired"}</h2>
+      <p>Reference ID: <strong>${params.externalId}</strong></p>
+      <p>Amount: <strong>${formatted}</strong></p>
       <p>${
         isPaid
-          ? "Saldo kredit MintCode Anda telah diperbarui dan siap digunakan."
-          : "Invoice ini telah melewati batas waktu pembayaran. Silakan buat invoice baru bila diperlukan."
+          ? "Your MintCode credit balance has been updated and is ready to use."
+          : "This invoice has passed its payment deadline. Please generate a new invoice if needed."
       }</p>
     </div>`,
   };
@@ -96,10 +96,10 @@ export function buildLowCreditEmail(params: {
 }): SendEmailInput {
   return {
     to: params.to,
-    subject: "Peringatan Saldo Kredit MintCode Rendah",
+    subject: "Low MintCode Credit Balance Alert",
     html: `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
-      <h2>Saldo Kredit Tersisa ${Math.max(0, Math.round(params.remainingPercent))}%</h2>
-      <p>Saldo kredit Anda sudah berada di bawah 15%. Lakukan top-up melalui Xendit agar sesi generasi aplikasi tidak terhenti.</p>
+      <h2>Credit Balance Remaining: ${Math.max(0, Math.round(params.remainingPercent))}%</h2>
+      <p>Your credit balance has dropped below 15%. Top up your account to avoid interruptions during app generation.</p>
     </div>`,
   };
 }
@@ -111,11 +111,11 @@ export function buildTakedownNoticeEmail(params: {
 }): SendEmailInput {
   return {
     to: params.to,
-    subject: `Pemberitahuan Takedown Proyek: ${params.projectName}`,
+    subject: `Project Takedown Notice: ${params.projectName}`,
     html: `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
-      <h2>Proyek Anda Dinonaktifkan Sementara</h2>
-      <p>Proyek <strong>${params.projectName}</strong> telah di-takedown oleh tim moderasi platform.</p>
-      <p>Alasan: ${params.reason}</p>
+      <h2>Your Project Has Been Temporarily Disabled</h2>
+      <p>Project <strong>${params.projectName}</strong> was taken down by our moderation team.</p>
+      <p>Reason: ${params.reason}</p>
     </div>`,
   };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
@@ -29,12 +30,21 @@ const themeInitScript = `
 })();
 `;
 
+function isClerkConfigured(): boolean {
+  const key = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
+  return (
+    (key.startsWith("pk_test_") || key.startsWith("pk_live_")) &&
+    !key.includes("placeholder") &&
+    key.length > 20
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
+  const appShell = (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -45,4 +55,10 @@ export default function RootLayout({
       </body>
     </html>
   );
+
+  if (isClerkConfigured()) {
+    return <ClerkProvider>{appShell}</ClerkProvider>;
+  }
+
+  return appShell;
 }

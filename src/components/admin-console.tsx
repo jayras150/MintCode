@@ -198,7 +198,7 @@ export function AdminConsole() {
               value: kpi.totalProjects.toLocaleString("en-US"),
             },
             {
-              label: "Xendit Revenue (IDR)",
+              label: "Revenue (IDR)",
               value: `IDR ${kpi.paidRevenueIdr.toLocaleString("en-US")}`,
             },
             {

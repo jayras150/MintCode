@@ -40,7 +40,13 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href="/pricing"
+            href="/sign-in"
+            className="hidden h-8 items-center justify-center rounded-md border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex sm:text-sm"
+          >
+            Sign In
+          </Link>
+          <Link
+            href="/sign-up"
             className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:text-sm"
           >
             Start Free
