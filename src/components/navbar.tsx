@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar() {
   return (
@@ -15,7 +16,7 @@ export function Navbar() {
           <span>MintCode</span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Navigasi utama">
+        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main navigation">
           <Link
             href="/templates"
             className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -26,7 +27,7 @@ export function Navbar() {
             href="/pricing"
             className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
-            Harga
+            Pricing
           </Link>
           <Link
             href="/chat/demo"
@@ -37,11 +38,12 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/pricing"
             className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90 sm:text-sm"
           >
-            Mulai Gratis
+            Start Free
           </Link>
         </div>
       </div>

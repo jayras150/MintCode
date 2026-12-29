@@ -16,47 +16,47 @@ interface PlanCard {
 const PLANS: PlanCard[] = [
   {
     name: "Free",
-    priceLabel: "Rp 0",
-    subLabel: "Selamanya (draft awal)",
-    quota: "7 pesan/hari + trial 1x setelah verifikasi OTP HP",
-    limits: "Maks. 3 proyek · 25 MB/proyek",
-    ctaLabel: "Mulai Gratis",
+    priceLabel: "IDR 0",
+    subLabel: "Forever free tier",
+    quota: "7 messages/day + 1x trial after phone OTP verification",
+    limits: "Up to 3 projects · 25 MB/project",
+    ctaLabel: "Start Free",
     features: [
-      { text: "Akses model Builder Fast" },
-      { text: "6 framework starter template (termasuk Expo)" },
-      { text: "Preview link (Public / Unlisted)" },
-      { text: "Export ZIP diblokir untuk paket Free", locked: true },
-      { text: "Model Builder Pro / Max terkunci", locked: true },
+      { text: "Access to Builder Fast model" },
+      { text: "6 starter framework templates (including Expo)" },
+      { text: "Shareable preview links (Public / Unlisted)" },
+      { text: "ZIP Export locked on Free plan", locked: true },
+      { text: "Builder Pro / Max models locked", locked: true },
     ],
   },
   {
     name: "Pro",
-    priceLabel: "Rp 149.000–249.000",
-    subLabel: "/bulan (draft harga IDR · Xendit)",
-    quota: "Kredit bulanan + rollover 65 hari",
-    limits: "Maks. 50 proyek · 250 MB/proyek",
+    priceLabel: "IDR 149,000–249,000",
+    subLabel: "/month (billed via Xendit)",
+    quota: "Monthly credits + 65-day rollover",
+    limits: "Up to 50 projects · 250 MB/project",
     highlight: true,
-    ctaLabel: "Pilih Pro (Fase 3)",
+    ctaLabel: "Choose Pro",
     features: [
-      { text: "Akses Builder Fast, Builder Pro & Builder Max" },
-      { text: "Export ZIP 1-klik termasuk .env.example" },
-      { text: "Deploy to Vercel (1-klik) & GitHub Sync" },
-      { text: "Design Mode & riwayat versi lengkap" },
-      { text: "Opt-out pelatihan model pihak ketiga" },
+      { text: "Access to Builder Fast, Builder Pro & Builder Max" },
+      { text: "1-click ZIP Export including .env.example" },
+      { text: "1-click Deploy to Vercel & GitHub Sync" },
+      { text: "Design Mode & full version history" },
+      { text: "Third-party model training opt-out" },
     ],
   },
   {
     name: "Team",
-    priceLabel: "Rp 349.000",
-    subLabel: "/user/bulan (draft harga IDR · Xendit)",
-    quota: "Kredit per kursi + shared pool 1 tahun",
-    limits: "Unlimited wajar · 1 GB/proyek",
-    ctaLabel: "Hubungi Tim (Fase 3)",
+    priceLabel: "IDR 349,000",
+    subLabel: "/seat/month (billed via Xendit)",
+    quota: "Per-seat credits + 1-year shared pool",
+    limits: "Fair unlimited · 1 GB/project",
+    ctaLabel: "Contact Sales",
     features: [
-      { text: "Semua fitur Pro + akses Builder Max Fast" },
-      { text: "RBAC tim (owner, billing, member)" },
-      { text: "Template internal & shared credit pool" },
-      { text: "Analitik pemakaian token lintas anggota" },
+      { text: "Everything in Pro + Builder Max Fast" },
+      { text: "Team RBAC (owner, billing, member)" },
+      { text: "Private templates & shared credit pool" },
+      { text: "Cross-member token usage analytics" },
     ],
   },
 ];
@@ -66,14 +66,14 @@ export default function PricingPage() {
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <span className="inline-flex rounded-full border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-          Pembayaran IDR via Xendit (QRIS · VA · e-Wallet · Kartu)
+          IDR payments via Xendit (QRIS · Virtual Account · e-Wallet · Card)
         </span>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Paket Harga &amp; Kuota
+          Pricing &amp; Quotas
         </h1>
         <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-          Harga di bawah merupakan draft awal Fase 1. Aktivasi checkout Xendit
-          idempotent dijadwalkan pada Fase 3.
+          Transparent plans with server-enforced model access and credit limits.
+          Upgrade anytime with idempotent Xendit billing.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default function PricingPage() {
               </h2>
               {plan.highlight && (
                 <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-medium text-primary-foreground">
-                  Populer
+                  Popular
                 </span>
               )}
             </div>
@@ -119,9 +119,9 @@ export default function PricingPage() {
                   }`}
                 >
                   {feat.locked ? (
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                   ) : (
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   )}
                   <span className="text-xs leading-relaxed sm:text-sm">
                     {feat.text}
@@ -146,18 +146,18 @@ export default function PricingPage() {
 
       <section className="mt-12 rounded-2xl border bg-card p-6 shadow-sm">
         <h2 className="text-base font-semibold text-foreground">
-          Akses Model Netral per Paket
+          Model Access by Plan
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Validasi akses model dan Export ZIP selalu ditegakkan di server (HTTP
-          403 jika melanggar hak paket).
+          Model access and ZIP export gating are strictly enforced on the server
+          (HTTP 403 when outside plan entitlements).
         </p>
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[540px] text-left text-sm">
             <thead>
               <tr className="border-b text-xs text-muted-foreground">
-                <th className="py-2.5 pr-4 font-medium">Alias Model</th>
+                <th className="py-2.5 pr-4 font-medium">Model Alias</th>
                 <th className="py-2.5 px-4 font-medium">Free</th>
                 <th className="py-2.5 px-4 font-medium">Pro</th>
                 <th className="py-2.5 pl-4 font-medium">Team</th>
@@ -176,21 +176,21 @@ export default function PricingPage() {
                   </td>
                   <td className="py-3 px-4">
                     {m.allowedPlans.includes("free") ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     ) : (
                       <Lock className="h-4 w-4 text-muted-foreground" />
                     )}
                   </td>
                   <td className="py-3 px-4">
                     {m.allowedPlans.includes("pro") ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     ) : (
                       <Lock className="h-4 w-4 text-muted-foreground" />
                     )}
                   </td>
                   <td className="py-3 pl-4">
                     {m.allowedPlans.includes("team") ? (
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     ) : (
                       <Lock className="h-4 w-4 text-muted-foreground" />
                     )}
@@ -203,12 +203,12 @@ export default function PricingPage() {
       </section>
 
       <section className="mt-6 rounded-2xl border bg-muted/30 p-5 text-xs text-muted-foreground">
-        <p className="font-medium text-foreground">Top-Up Kredit (Xendit)</p>
+        <p className="font-medium text-foreground">Credit Top-Ups (Xendit)</p>
         <p className="mt-1">
-          Mulai dari <strong>Rp 50.000</strong> via QRIS, Virtual Account, atau
-          e-Wallet. Saldo kredit top-up berlaku 12 bulan sejak pembelian dan
-          dipotong dengan urutan FIFO: daily_grant &rarr; monthly_grant/rollover
-          (65 hari) &rarr; purchased.
+          Starting from <strong>IDR 50,000</strong> via QRIS, Virtual Account,
+          or e-Wallet. Top-up credits remain valid for 12 months from purchase
+          and are deducted FIFO: daily_grant &rarr; monthly_grant/rollover (65
+          days) &rarr; purchased.
         </p>
       </section>
     </main>

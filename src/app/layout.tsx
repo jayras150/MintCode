@@ -12,8 +12,22 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "MintCode — AI Full-Stack Web & Mobile App Builder",
   description:
-    "Bangun aplikasi web modern dan mobile Android/iOS (Expo) dari prompt teks dengan preview live terisolasi, riwayat versi, dan deploy 1-klik.",
+    "Build modern web apps and Expo (Android/iOS) mobile apps from plain-English prompts with isolated live previews, version history, and 1-click deploy.",
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('mintcode_theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -21,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Navbar />
         {children}

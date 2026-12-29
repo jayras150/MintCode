@@ -26,7 +26,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const DRAFT_STORAGE_KEY = "mintcode_guest_draft_v1";
-const DRAFT_TTL_MS = 24 * 60 * 60 * 1000; // 24 jam
+const DRAFT_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 interface GuestDraft {
   prompt: string;
@@ -41,27 +41,27 @@ const STARTER_CHIPS: Array<{
   frameworkId: FrameworkId;
 }> = [
   {
-    label: "Dashboard Analitik SaaS",
+    label: "SaaS Analytics Dashboard",
     prompt:
-      "Buat dashboard analitik SaaS modern dengan sidebar, kartu KPI pendapatan, grafik tren bulanan, tabel transaksi terbaru, dan dukungan dark mode.",
+      "Build a modern SaaS analytics dashboard with a sidebar, revenue KPI cards, monthly trend chart, recent transactions table, and full dark mode support.",
     frameworkId: "nextjs",
   },
   {
-    label: "Halaman Login Modern",
+    label: "Modern Auth Page",
     prompt:
-      "Buat halaman login modern dengan validasi email, toggle lihat password, tombol OAuth Google & GitHub, serta mode gelap.",
+      "Build a modern login page with email validation, show/hide password toggle, Google & GitHub OAuth buttons, and dark mode.",
     frameworkId: "nextjs",
   },
   {
-    label: "Aplikasi Kasir Mobile (Expo)",
+    label: "Mobile POS App (Expo)",
     prompt:
-      "Buat aplikasi kasir POS mobile dengan daftar produk, keranjang belanja, ringkasan pembayaran QRIS, dan navigasi tab bawah menggunakan Expo React Native.",
+      "Build a mobile point-of-sale app with product catalog, shopping cart, QRIS payment summary, and bottom tab navigation using Expo React Native.",
     frameworkId: "expo_rn",
   },
   {
-    label: "Landing Page Produk",
+    label: "Product Landing Page",
     prompt:
-      "Buat landing page produk teknologi yang responsif dengan hero section tajam, grid fitur, tabel harga IDR, dan FAQ interaktif.",
+      "Build a responsive tech product landing page with a sharp hero section, feature grid, pricing table, and interactive FAQ.",
     frameworkId: "html_vanilla",
   },
 ];
@@ -95,12 +95,12 @@ export function PromptComposer({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [restoredNotice, setRestoredNotice] = useState(false);
 
-  // Sync jika framework berubah dari luar (misal dari WorkspaceWorkbench)
+  // Sync when framework changes externally (e.g. from WorkspaceWorkbench)
   useEffect(() => {
     setFrameworkId(initialFrameworkId);
   }, [initialFrameworkId]);
 
-  // Guest Draft Persistence: pulihkan prompt + framework_id dari sessionStorage (TTL 24 jam)
+  // Guest Draft Persistence: restore prompt + framework_id from sessionStorage (24h TTL)
   useEffect(() => {
     if (compact) return;
     try {
@@ -133,11 +133,11 @@ export function PromptComposer({
         setModelTier(parsed.modelTier);
       }
     } catch {
-      // Abaikan jika sessionStorage tidak tersedia
+      // Ignore if sessionStorage is unavailable
     }
   }, [compact]);
 
-  // Simpan draft otomatis hanya pada halaman utama
+  // Persist draft automatically only on the landing page
   useEffect(() => {
     if (compact) return;
     try {
@@ -153,7 +153,7 @@ export function PromptComposer({
       };
       window.sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
     } catch {
-      // Abaikan
+      // Ignore
     }
   }, [compact, prompt, frameworkId, modelTier]);
 
@@ -168,16 +168,16 @@ export function PromptComposer({
     if (isStreaming) return;
     const trimmed = prompt.trim();
     if (trimmed.length === 0) {
-      setErrorMsg("Tulis deskripsi aplikasi terlebih dahulu.");
+      setErrorMsg("Please describe the app you want to build first.");
       return;
     }
     if (trimmed.length > 16000) {
-      setErrorMsg("Panjang prompt maksimal 16.000 karakter.");
+      setErrorMsg("Prompt length cannot exceed 16,000 characters.");
       return;
     }
     if (isModelLocked) {
       setErrorMsg(
-        `Model "${activeModel.displayName}" memerlukan paket ${activeModel.badge ?? "berbayar"}. Pilih Builder Fast atau upgrade paket.`
+        `"${activeModel.displayName}" requires the ${activeModel.badge ?? "paid"} plan. Choose Builder Fast or upgrade.`
       );
       return;
     }
@@ -211,24 +211,24 @@ export function PromptComposer({
               handleSubmit();
             }
           }}
-          placeholder="Deskripsikan aplikasi web atau mobile yang ingin Anda bangun..."
+          placeholder="Describe the web or mobile app you want to build..."
           rows={compact ? 2 : 4}
           maxLength={16000}
           disabled={isStreaming}
           className="w-full resize-none bg-transparent px-4 pt-4 pb-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none disabled:opacity-60 sm:text-base"
-          aria-label="Prompt aplikasi"
+          aria-label="App prompt"
         />
 
-        {/* Baris aksi bawah di dalam kotak prompt */}
+        {/* Bottom action row inside the prompt composer */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              title="Lampirkan gambar atau dokumen (maks. 5 file, 10 MB/file)"
+              title="Attach images or documents (max 5 files, 10 MB each)"
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border bg-background px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <Paperclip className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Lampiran</span>
+              <span className="hidden sm:inline">Attach</span>
             </button>
 
             <div className="relative flex items-center">
@@ -236,7 +236,7 @@ export function PromptComposer({
               <select
                 value={modelTier}
                 onChange={(e) => setModelTier(e.target.value as ModelTierAlias)}
-                aria-label="Pilih model AI"
+                aria-label="Select AI model"
                 disabled={isStreaming}
                 className="h-8 appearance-none rounded-lg border bg-background pl-8 pr-7 text-xs font-medium text-foreground transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
               >
@@ -255,7 +255,7 @@ export function PromptComposer({
             {isModelLocked && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
                 <Lock className="h-3 w-3" />
-                Paket {activeModel.badge}
+                {activeModel.badge} Plan
               </span>
             )}
           </div>
@@ -263,14 +263,14 @@ export function PromptComposer({
           <div className="flex items-center gap-2">
             {!compact && (
               <span className="hidden text-[11px] text-muted-foreground sm:inline">
-                {prompt.length.toLocaleString("id-ID")}/16.000
+                {prompt.length.toLocaleString("en-US")}/16,000
               </span>
             )}
             {isStreaming && onStop ? (
               <button
                 type="button"
                 onClick={onStop}
-                aria-label="Hentikan generasi"
+                aria-label="Stop generation"
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-destructive px-2.5 text-xs font-medium text-destructive-foreground transition-opacity hover:opacity-90"
               >
                 <Square className="h-3 w-3 fill-current" />
@@ -280,7 +280,7 @@ export function PromptComposer({
               <button
                 type="button"
                 onClick={handleSubmit}
-                aria-label="Kirim prompt"
+                aria-label="Send prompt"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 <ArrowUp className="h-4 w-4" />
@@ -290,7 +290,7 @@ export function PromptComposer({
         </div>
       </div>
 
-      {/* Dropdown pemilih Framework JS tepat di bawah kotak prompt utama */}
+      {/* JS Framework selector directly below the main prompt box */}
       <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <label
@@ -330,7 +330,7 @@ export function PromptComposer({
 
         {restoredNotice && !compact && (
           <span className="text-xs text-muted-foreground">
-            Draft sebelumnya dipulihkan.
+            Previous draft restored.
           </span>
         )}
       </div>

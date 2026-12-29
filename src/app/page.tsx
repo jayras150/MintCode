@@ -5,27 +5,27 @@ import { Code2, Layers, ShieldCheck, Smartphone } from "lucide-react";
 const HIGHLIGHTS = [
   {
     icon: Layers,
-    title: "6 Starter Template Siap Pakai",
+    title: "6 Ready-to-Use Starters",
     description:
-      "Snapshot v0 untuk Next.js, React + Vite, Vue 3, SvelteKit, HTML Vanilla, dan Expo (React Native).",
+      "Pre-bundled starter snapshots for Next.js, React + Vite, Vue 3, SvelteKit, Vanilla HTML, and Expo (React Native).",
   },
   {
     icon: Smartphone,
     title: "Web & Mobile (Android/iOS)",
     description:
-      "Bangun aplikasi mobile Expo dengan pratinjau device frame langsung di browser.",
+      "Build Expo mobile apps with an interactive device frame preview directly in your browser.",
   },
   {
     icon: Code2,
-    title: "Preview Live & Code Viewer",
+    title: "Live Preview & Code Viewer",
     description:
-      "Pantau perubahan file real-time, edit kode manual, pulihkan versi, dan deploy 1-klik.",
+      "Track real-time file patches, edit code manually, restore snapshots, and deploy in one click.",
   },
   {
     icon: ShieldCheck,
-    title: "Keamanan & Privasi Terjaga",
+    title: "Built-In Security & Privacy",
     description:
-      "Sandbox terisolasi, variabel .env terenkripsi tanpa membocorkan secret ke prompt AI.",
+      "Isolated sandbox previews and encrypted .env variables — secrets are never leaked into AI prompts.",
   },
 ];
 
@@ -36,16 +36,16 @@ export default function HomePage() {
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
           <span>AI Full-Stack Web &amp; Mobile Builder</span>
           <span aria-hidden="true">·</span>
-          <span>6 Framework</span>
+          <span>6 Frameworks</span>
         </div>
 
         <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          Ubah ide menjadi aplikasi web &amp; mobile siap jalan.
+          Turn ideas into production-ready web &amp; mobile apps.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Tulis prompt dalam bahasa Anda, pilih framework di bawah kotak input,
-          lalu tinjau hasil preview live, kode sumber, dan riwayat versi dalam
-          satu workspace terpadu.
+          Write a prompt, pick your framework below the composer, and inspect
+          live previews, source code, and version history in one unified
+          workspace.
         </p>
 
         <div className="mt-8 text-left">
@@ -77,7 +77,7 @@ export default function HomePage() {
 
       <section className="mt-14 rounded-2xl border bg-muted/30 p-6">
         <h2 className="text-sm font-semibold text-foreground">
-          Starter Template Bawaan (Pre-bundled Snapshot v0)
+          Included Starter Templates (Pre-bundled v0 Snapshots)
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FRAMEWORKS.map((fw) => (

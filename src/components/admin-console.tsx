@@ -80,7 +80,7 @@ export function AdminConsole() {
       }
     } catch (err) {
       setNotice(
-        err instanceof Error ? err.message : "Gagal memuat data admin."
+        err instanceof Error ? err.message : "Failed to load admin data."
       );
     } finally {
       setLoading(false);
@@ -112,13 +112,13 @@ export function AdminConsole() {
             }
           : {
               ok: false,
-              label: json.error?.message ?? `Gagal (${json.httpStatus ?? "err"})`,
+              label: json.error?.message ?? `Failed (${json.httpStatus ?? "err"})`,
             },
       }));
     } catch {
       setTestResults((prev) => ({
         ...prev,
-        [id]: { ok: false, label: "Koneksi gagal" },
+        [id]: { ok: false, label: "Connection failed" },
       }));
     } finally {
       setTestingId(null);
@@ -133,7 +133,7 @@ export function AdminConsole() {
             MintCode Internal Console
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
-            Akses dibatasi di belakang Cloudflare Zero Trust + Clerk MFA.
+            Access restricted behind Cloudflare Zero Trust + Clerk MFA.
           </p>
         </div>
 
@@ -187,27 +187,27 @@ export function AdminConsole() {
       {loading ? (
         <div className="flex items-center justify-center py-20 text-sm text-muted-foreground">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          <span>Memuat data...</span>
+          <span>Loading data...</span>
         </div>
       ) : activeTab === "overview" && kpi ? (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
-            { label: "Total Users", value: kpi.totalUsers.toLocaleString("id-ID") },
+            { label: "Total Users", value: kpi.totalUsers.toLocaleString("en-US") },
             {
-              label: "Total Proyek",
-              value: kpi.totalProjects.toLocaleString("id-ID"),
+              label: "Total Projects",
+              value: kpi.totalProjects.toLocaleString("en-US"),
             },
             {
-              label: "Revenue Xendit (IDR)",
-              value: `Rp ${kpi.paidRevenueIdr.toLocaleString("id-ID")}`,
+              label: "Xendit Revenue (IDR)",
+              value: `IDR ${kpi.paidRevenueIdr.toLocaleString("en-US")}`,
             },
             {
-              label: "Abuse Reports Open",
-              value: kpi.openAbuseReports.toLocaleString("id-ID"),
+              label: "Open Abuse Reports",
+              value: kpi.openAbuseReports.toLocaleString("en-US"),
             },
             {
-              label: "LLM Providers Aktif",
-              value: kpi.activeLlmProviders.toLocaleString("id-ID"),
+              label: "Active LLM Providers",
+              value: kpi.activeLlmProviders.toLocaleString("en-US"),
             },
           ].map((card) => (
             <div key={card.label} className="rounded-xl border bg-card p-4 shadow-sm">
@@ -224,8 +224,8 @@ export function AdminConsole() {
             <thead className="border-b bg-muted/40 text-muted-foreground">
               <tr>
                 <th className="px-4 py-3 font-medium">Email</th>
-                <th className="px-4 py-3 font-medium">Nama</th>
-                <th className="px-4 py-3 font-medium">Paket</th>
+                <th className="px-4 py-3 font-medium">Name</th>
+                <th className="px-4 py-3 font-medium">Plan</th>
                 <th className="px-4 py-3 font-medium">Role</th>
                 <th className="px-4 py-3 font-medium">Status</th>
               </tr>
@@ -237,7 +237,7 @@ export function AdminConsole() {
                     colSpan={5}
                     className="px-4 py-8 text-center text-muted-foreground"
                   >
-                    Belum ada pengguna terdaftar.
+                    No registered users yet.
                   </td>
                 </tr>
               ) : (
@@ -258,8 +258,8 @@ export function AdminConsole() {
         <div className="mt-6 space-y-3">
           {providers.length === 0 ? (
             <div className="rounded-xl border border-dashed p-10 text-center text-xs text-muted-foreground">
-              Belum ada provider di tabel <code>llm_providers</code>. Tambahkan
-              lewat <code>POST /api/v1/admin/llm-providers</code>.
+              No providers found in <code>llm_providers</code>. Add one via{" "}
+              <code>POST /api/v1/admin/llm-providers</code>.
             </div>
           ) : (
             providers.map((p) => {
@@ -290,7 +290,7 @@ export function AdminConsole() {
                     {testRes && (
                       <span
                         className={`inline-flex items-center gap-1 text-xs ${
-                          testRes.ok ? "text-emerald-600" : "text-destructive"
+                          testRes.ok ? "text-emerald-600 dark:text-emerald-400" : "text-destructive"
                         }`}
                       >
                         {testRes.ok ? (

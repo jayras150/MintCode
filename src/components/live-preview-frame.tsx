@@ -86,7 +86,7 @@ function buildPreviewSrcDoc(
     .join(" ");
 
   return `<!DOCTYPE html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,7 +103,7 @@ function buildPreviewSrcDoc(
   <body>
     <div class="card">
       <h1>${isExpo ? "Expo Mobile Frame (Android & iOS)" : `Live Sandbox Preview (${escapeHtml(frameworkId)})`}</h1>
-      <p>Snapshot aktif memuat <strong>${files.length} file</strong>. Untuk mode interaktif penuh tanpa bundler, pilih framework <strong>HTML + Vanilla JS</strong> — sedangkan proyek komponen modern siap diekspor / di-bundle dengan Sandpack.</p>
+      <p>Active snapshot includes <strong>${files.length} files</strong>. For zero-bundler live interactivity, select <strong>HTML + Vanilla JS</strong> — component-based projects are ready for Sandpack bundling or ZIP export.</p>
       <div class="files">${fileBadges}</div>
       <pre><code>${escapeHtml(entryFile?.content ?? "")}</code></pre>
     </div>

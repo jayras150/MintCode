@@ -5,12 +5,12 @@ export default function TemplatesPage() {
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-          Galeri Template
+          Template Gallery
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Mulai lebih cepat dari template siap pakai lintas 6 framework web dan
-          Expo (Android/iOS). Klik <strong>Gunakan / Fork</strong> untuk
-          membukanya di workspace.
+          Ship faster with ready-made templates across 6 web frameworks and Expo
+          (Android/iOS). Click <strong>Use / Fork</strong> to open any template
+          in the workspace.
         </p>
       </div>
 

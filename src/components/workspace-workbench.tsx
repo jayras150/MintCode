@@ -87,8 +87,8 @@ export function WorkspaceWorkbench({
   const [timeline, setTimeline] = useState<TimelineStep[]>([
     {
       id: "step-init",
-      label: "Memuat starter snapshot v0",
-      detail: `Struktur awal ${getFrameworkConfig(initialFrameworkId).shortLabel} siap dijalankan.`,
+      label: "Loaded starter snapshot v0",
+      detail: `Initial ${getFrameworkConfig(initialFrameworkId).shortLabel} structure is ready.`,
       status: "done",
     },
   ]);
@@ -120,16 +120,16 @@ export function WorkspaceWorkbench({
         method: "POST",
       });
     } catch {
-      // Abaikan jika request stop gagal jaringan
+      // Ignore network error during stop request
     }
 
     appendOrUpdateStep({
       id: `stop-${Date.now()}`,
-      label: "Generasi dihentikan",
-      detail: "Status chat diubah ke cancelled. File sebelumnya tetap utuh.",
+      label: "Generation stopped",
+      detail: "Chat status set to cancelled. Previous files remain intact.",
       status: "done",
     });
-    setNotice("Streaming dihentikan oleh pengguna.");
+    setNotice("Streaming stopped by user.");
   }, [appendOrUpdateStep, chatId]);
 
   const handlePromptSubmit = useCallback(
@@ -156,7 +156,7 @@ export function WorkspaceWorkbench({
       const streamId = `stream-${Date.now()}`;
       appendOrUpdateStep({
         id: `user-${streamId}`,
-        label: "Prompt dikirim",
+        label: "Prompt sent",
         detail:
           payload.prompt.length > 120
             ? `${payload.prompt.slice(0, 120)}...`
@@ -165,8 +165,8 @@ export function WorkspaceWorkbench({
       });
       appendOrUpdateStep({
         id: streamId,
-        label: "Menghubungi AI Builder...",
-        detail: "Menunggu event streaming SSE.",
+        label: "Contacting AI Builder...",
+        detail: "Waiting for SSE streaming events.",
         status: "streaming",
       });
 
@@ -198,10 +198,10 @@ export function WorkspaceWorkbench({
           const errJson = (await res.json().catch(() => null)) as SsePayload | null;
           const msg =
             errJson?.error?.message ??
-            `Permintaan ditolak server (HTTP ${res.status}).`;
+            `Request rejected by server (HTTP ${res.status}).`;
           appendOrUpdateStep({
             id: streamId,
-            label: `Gagal (${errJson?.error?.code ?? res.status})`,
+            label: `Failed (${errJson?.error?.code ?? res.status})`,
             detail: msg,
             status: "error",
           });
@@ -210,7 +210,7 @@ export function WorkspaceWorkbench({
         }
 
         if (!res.body) {
-          throw new Error("Respons stream kosong dari server.");
+          throw new Error("Empty stream response from server.");
         }
 
         const reader = res.body.getReader();
@@ -248,15 +248,15 @@ export function WorkspaceWorkbench({
             if (eventName === "plan") {
               appendOrUpdateStep({
                 id: streamId,
-                label: "Rencana AI",
-                detail: data.message ?? "Menyusun kode aplikasi...",
+                label: "AI Plan",
+                detail: data.message ?? "Structuring application code...",
                 status: "streaming",
               });
             } else if (eventName === "text_delta" && data.delta) {
               accumulatedText += data.delta;
               appendOrUpdateStep({
                 id: streamId,
-                label: "Menulis respons & kode...",
+                label: "Writing response & code...",
                 detail:
                   accumulatedText.length > 220
                     ? `${accumulatedText.slice(-220)}`
@@ -267,7 +267,7 @@ export function WorkspaceWorkbench({
               appendOrUpdateStep({
                 id: `patch-${Date.now()}-${data.path ?? Math.random()}`,
                 label: `Patch: ${data.path ?? data.action ?? "file"}`,
-                detail: data.summary ?? "File diperbarui.",
+                detail: data.summary ?? "File updated.",
                 status: "done",
               });
             } else if (eventName === "preview_ready" && Array.isArray(data.files)) {
@@ -278,10 +278,10 @@ export function WorkspaceWorkbench({
               setRefreshKey((k) => k + 1);
             } else if (eventName === "error") {
               const msg =
-                data.message ?? data.error?.message ?? "Error saat streaming AI.";
+                data.message ?? data.error?.message ?? "Error during AI stream.";
               appendOrUpdateStep({
                 id: streamId,
-                label: "Error generasi",
+                label: "Generation error",
                 detail: msg,
                 status: "error",
               });
@@ -291,8 +291,8 @@ export function WorkspaceWorkbench({
                 id: streamId,
                 label:
                   data.status === "cancelled"
-                    ? "Generasi dibatalkan"
-                    : "Selesai",
+                    ? "Generation cancelled"
+                    : "Completed",
                 detail:
                   accumulatedText.trim().length > 0
                     ? accumulatedText.slice(0, 260)
@@ -307,10 +307,10 @@ export function WorkspaceWorkbench({
           return;
         }
         const msg =
-          err instanceof Error ? err.message : "Koneksi streaming terputus.";
+          err instanceof Error ? err.message : "Streaming connection lost.";
         appendOrUpdateStep({
           id: streamId,
-          label: "Koneksi terputus",
+          label: "Connection lost",
           detail: msg,
           status: "error",
         });
@@ -330,7 +330,7 @@ export function WorkspaceWorkbench({
     const nextAttempt = fixAttempts + 1;
     if (nextAttempt > 3) {
       setNotice(
-        "Batas maksimal 3 percobaan Fix with AI tercapai. Tinjau error secara manual di tab Code."
+        "Maximum of 3 Fix with AI attempts reached. Review the error manually in the Code tab."
       );
       return;
     }
@@ -368,10 +368,10 @@ export function WorkspaceWorkbench({
 
       if (!res.ok) {
         const msg =
-          data?.error?.message ?? `Auto-Fix gagal (HTTP ${res.status}).`;
+          data?.error?.message ?? `Auto-Fix failed (HTTP ${res.status}).`;
         appendOrUpdateStep({
           id: stepId,
-          label: `Fix with AI gagal (${nextAttempt}/3)`,
+          label: `Fix with AI failed (${nextAttempt}/3)`,
           detail: msg,
           status: "error",
         });
@@ -387,13 +387,13 @@ export function WorkspaceWorkbench({
       setPreviewError(null);
       appendOrUpdateStep({
         id: stepId,
-        label: `Perbaikan diterapkan (${nextAttempt}/3)`,
-        detail: data?.summary || "Patch perbaikan berhasil diterapkan ke preview.",
+        label: `Fix applied (${nextAttempt}/3)`,
+        detail: data?.summary || "Fix patch applied to preview.",
         status: "done",
       });
     } catch (err) {
       const msg =
-        err instanceof Error ? err.message : "Gagal menghubungi endpoint Auto-Fix.";
+        err instanceof Error ? err.message : "Failed to reach Auto-Fix endpoint.";
       appendOrUpdateStep({
         id: stepId,
         label: "Fix with AI error",
@@ -428,7 +428,7 @@ export function WorkspaceWorkbench({
   async function handleExportZipClick() {
     if (!exportAllowed) {
       setNotice(
-        "Export ZIP diblokir untuk paket Free (HTTP 403 PLAN_LOCKED). Upgrade ke Pro atau Team untuk mengunduh source code."
+        "ZIP Export is locked on the Free plan (HTTP 403 PLAN_LOCKED). Upgrade to Pro or Team to download source code."
       );
       return;
     }
@@ -437,7 +437,7 @@ export function WorkspaceWorkbench({
 
   function handleDeployClick() {
     setNotice(
-      "Integrasi Deploy to Vercel (1-Klik) dijadwalkan aktif penuh pada Fase 3 (OAuth & polling status sudah siap di backend)."
+      "Connect your Vercel account to enable 1-click deployments (OAuth callback & status polling APIs are ready)."
     );
   }
 
@@ -445,7 +445,7 @@ export function WorkspaceWorkbench({
 
   return (
     <div className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden bg-background">
-      {/* Toolbar Workspace */}
+      {/* Workspace Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 sm:px-4">
         <div className="flex items-center gap-2 text-xs sm:text-sm">
           <span className="font-semibold text-foreground">
@@ -498,8 +498,8 @@ export function WorkspaceWorkbench({
             )}
             title={
               exportAllowed
-                ? "Unduh source code ZIP beserta .env.example"
-                : "Khusus paket Pro/Team — diblokir untuk user Free"
+                ? "Download source code ZIP with .env.example"
+                : "Pro/Team feature — locked on Free plan"
             }
           >
             {exportAllowed ? (
@@ -535,7 +535,7 @@ export function WorkspaceWorkbench({
                 href="/pricing"
                 className="font-medium underline underline-offset-2"
               >
-                Lihat Paket
+                View Plans
               </Link>
             )}
             <button
@@ -543,15 +543,15 @@ export function WorkspaceWorkbench({
               onClick={() => setNotice(null)}
               className="text-muted-foreground hover:text-foreground"
             >
-              Tutup
+              Dismiss
             </button>
           </div>
         </div>
       )}
 
-      {/* Split View Desktop */}
+      {/* Desktop Split View */}
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[420px_1fr]">
-        {/* Panel Kiri: AgentTimeline + PromptComposer */}
+        {/* Left Panel: AgentTimeline + PromptComposer */}
         <aside
           className={cn(
             "flex min-h-0 flex-col border-r bg-card",
@@ -573,7 +573,7 @@ export function WorkspaceWorkbench({
                 ) : step.status === "error" ? (
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                 ) : (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 )}
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-foreground">
@@ -599,7 +599,7 @@ export function WorkspaceWorkbench({
           </div>
         </aside>
 
-        {/* Panel Kanan: Live Preview & Editable Code Viewer */}
+        {/* Right Panel: Live Preview & Editable Code Viewer */}
         <section
           className={cn(
             "flex min-h-0 flex-col bg-muted/20",
@@ -692,7 +692,7 @@ export function WorkspaceWorkbench({
             )}
           </div>
 
-          {/* Banner error runtime + tombol Fix with AI (maks. 3 percobaan) */}
+          {/* Runtime error banner + Fix with AI button (max 3 attempts) */}
           {activeTab === "preview" && previewError && (
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-destructive/30 bg-destructive/10 px-4 py-2 text-xs text-destructive">
               <div className="flex min-w-0 items-center gap-2">
@@ -743,9 +743,9 @@ export function WorkspaceWorkbench({
                 >
                   <div className="flex items-center gap-2 border-b bg-muted/40 px-3 py-2 text-[11px] text-muted-foreground">
                     <span className="flex gap-1">
-                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
                     </span>
                     <span className="truncate font-mono">
                       preview://sandbox/{chatId} ({framework.previewRuntime})
@@ -766,7 +766,7 @@ export function WorkspaceWorkbench({
             <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[220px_1fr]">
               <div className="overflow-y-auto border-b bg-card p-2 md:border-b-0 md:border-r">
                 <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  File Snapshot v{version}
+                  Snapshot Files v{version}
                 </p>
                 <div className="mt-1 space-y-0.5">
                   {files.map((file, idx) => (
@@ -790,9 +790,9 @@ export function WorkspaceWorkbench({
 
               <div className="flex min-h-0 flex-col bg-slate-950 text-slate-100">
                 <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2 font-mono text-xs text-slate-300">
-                  <span>{activeFile?.path ?? "(tidak ada file)"}</span>
+                  <span>{activeFile?.path ?? "(no file selected)"}</span>
                   <span className="text-[11px] text-slate-400">
-                    Editable · disinkronkan ke prompt berikutnya
+                    Editable · synced to your next prompt
                   </span>
                 </div>
                 <textarea
@@ -800,7 +800,7 @@ export function WorkspaceWorkbench({
                   onChange={(e) => handleCodeChange(e.target.value)}
                   spellCheck={false}
                   className="min-h-0 flex-1 resize-none bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100 focus:outline-none"
-                  aria-label="Editor kode file aktif"
+                  aria-label="Active file code editor"
                 />
               </div>
             </div>

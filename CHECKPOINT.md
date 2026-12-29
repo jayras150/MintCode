@@ -16,7 +16,7 @@
 - [x] `PRD.md` — Lengkap dan terkunci.
 - [x] `SYSTEM_PROMPT.md` — Lengkap dan siap dipecah ke `src/lib/prompts/`.
 - [x] `CHECKPOINT.md` — File ini (pegangan handoff AI).
-- [x] Config proyek Next.js (`package.json`, `tsconfig.json`, `next.config.mjs`, `tailwind.config.ts`, `postcss.config.mjs`, `drizzle.config.ts`, `.gitignore`). *(Catatan: `.env.example` belum ditulis otomatis karena proteksi file kredensial lokal.)*
+- [x] Config proyek Next.js (`package.json`, `tsconfig.json`, `next.config.mjs`, `tailwind.config.ts`, `postcss.config.mjs`, `drizzle.config.ts`, `.gitignore`, `.env.example`).
 - [x] Skema database `src/db/schema.ts` & client `src/db/index.ts`.
 - [x] Domain helpers (`src/lib/utils.ts`, `src/lib/frameworks.ts`, `src/lib/models.ts`, `src/lib/email-guard.ts`, `src/lib/prompts.ts`).
 - [x] Halaman UI (`/`, `/pricing`, `/templates`, `/chat/[id]`) + `src/app/api/v1/health/route.ts`.

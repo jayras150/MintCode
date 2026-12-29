@@ -17,80 +17,87 @@ interface TemplateItem {
 const SAMPLE_TEMPLATES: readonly TemplateItem[] = [
   {
     slug: "saas-analytics-dashboard",
-    title: "Dashboard Analitik SaaS",
+    title: "SaaS Analytics Dashboard",
     description:
-      "Ringkasan KPI pendapatan, grafik tren bulanan, filter tanggal, dan tabel transaksi.",
+      "Revenue KPI summary, monthly trend chart, date filters, and transactions table.",
     category: "Dashboard",
     frameworkId: "nextjs",
     forksCount: 142,
   },
   {
     slug: "modern-auth-portal",
-    title: "Halaman Autentikasi Modern",
+    title: "Modern Auth Portal",
     description:
-      "Form login dan registrasi responsif dengan validasi email dan toggle dark mode.",
+      "Responsive sign-in and sign-up forms with email validation and dark mode toggle.",
     category: "UI & Auth",
     frameworkId: "nextjs",
     forksCount: 98,
   },
   {
     slug: "expo-pos-kasir",
-    title: "Kasir POS Mobile (Android/iOS)",
+    title: "Mobile POS App (Android/iOS)",
     description:
-      "Aplikasi kasir ringan dengan daftar menu, keranjang, dan layar konfirmasi QRIS.",
+      "Lightweight point-of-sale app with menu catalog, cart, and QRIS confirmation screen.",
     category: "Mobile",
     frameworkId: "expo_rn",
     forksCount: 76,
   },
   {
     slug: "product-launch-landing",
-    title: "Landing Page Produk SaaS",
+    title: "SaaS Product Landing Page",
     description:
-      "Hero section tegas, grid fitur, tabel harga IDR, testimoni, dan FAQ interaktif.",
+      "Sharp hero section, feature grid, pricing table, testimonials, and interactive FAQ.",
     category: "Landing Page",
     frameworkId: "react_vite",
     forksCount: 121,
   },
   {
     slug: "vue-inventory-panel",
-    title: "Panel Inventaris Gudang",
+    title: "Warehouse Inventory Panel",
     description:
-      "Pencarian stok barang, badge status menipis, dan form tambah produk berbasis Vue 3.",
+      "Stock search, low-inventory status badges, and add-product form built with Vue 3.",
     category: "Dashboard",
     frameworkId: "vue_vite",
     forksCount: 44,
   },
   {
     slug: "sveltekit-docs-starter",
-    title: "Portal Dokumentasi Ringan",
+    title: "Lightweight Docs Portal",
     description:
-      "Sidebar navigasi cepat, pencarian instan, dan tipografi artikel bersih di SvelteKit.",
-    category: "Konten",
+      "Fast sidebar navigation, instant search, and clean article typography in SvelteKit.",
+    category: "Content",
     frameworkId: "sveltekit",
     forksCount: 38,
   },
   {
     slug: "vanilla-portfolio",
-    title: "Portofolio Statis Cepat",
+    title: "Fast Static Portfolio",
     description:
-      "HTML5 semantik, Tailwind CSS, dan interaksi ringan tanpa proses bundling berat.",
+      "Semantic HTML5, Tailwind CSS, and lightweight interactions with zero bundler overhead.",
     category: "Landing Page",
     frameworkId: "html_vanilla",
     forksCount: 65,
   },
 ] as const;
 
-const CATEGORIES = ["Semua", "Dashboard", "Landing Page", "Mobile", "UI & Auth", "Konten"] as const;
+const CATEGORIES = [
+  "All",
+  "Dashboard",
+  "Landing Page",
+  "Mobile",
+  "UI & Auth",
+  "Content",
+] as const;
 
 export function TemplatesGallery() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string>("Semua");
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [activeFramework, setActiveFramework] = useState<string>("all");
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return SAMPLE_TEMPLATES.filter((item) => {
-      if (activeCategory !== "Semua" && item.category !== activeCategory) {
+      if (activeCategory !== "All" && item.category !== activeCategory) {
         return false;
       }
       if (activeFramework !== "all" && item.frameworkId !== activeFramework) {
@@ -109,7 +116,7 @@ export function TemplatesGallery() {
 
   return (
     <div>
-      {/* Kontrol filter & pencarian */}
+      {/* Search & framework filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -117,7 +124,7 @@ export function TemplatesGallery() {
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari template..."
+            placeholder="Search templates..."
             className="h-9 w-full rounded-lg border bg-background pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
@@ -125,10 +132,10 @@ export function TemplatesGallery() {
         <select
           value={activeFramework}
           onChange={(e) => setActiveFramework(e.target.value)}
-          aria-label="Filter berdasarkan framework"
+          aria-label="Filter by framework"
           className="h-9 rounded-lg border bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         >
-          <option value="all">Semua Framework</option>
+          <option value="all">All Frameworks</option>
           {FRAMEWORKS.map((fw) => (
             <option key={fw.id} value={fw.id}>
               {fw.shortLabel}
@@ -137,7 +144,7 @@ export function TemplatesGallery() {
         </select>
       </div>
 
-      {/* Filter kategori */}
+      {/* Category filters */}
       <div className="mt-4 flex flex-wrap gap-2">
         {CATEGORIES.map((category) => {
           const isActive = activeCategory === category;
@@ -158,14 +165,14 @@ export function TemplatesGallery() {
         })}
       </div>
 
-      {/* Grid hasil */}
+      {/* Results grid */}
       {filtered.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed p-10 text-center">
           <p className="text-sm font-medium text-foreground">
-            Tidak ada template yang cocok.
+            No matching templates found.
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Coba ubah kata kunci pencarian atau pilih kategori lain.
+            Try a different search keyword or select another category.
           </p>
         </div>
       ) : (
@@ -199,13 +206,13 @@ export function TemplatesGallery() {
 
                 <div className="mt-5 flex items-center justify-between border-t pt-3">
                   <span className="text-[11px] text-muted-foreground">
-                    {item.forksCount} fork
+                    {item.forksCount} forks
                   </span>
                   <Link
                     href={`/chat/demo?framework=${item.frameworkId}&template=${item.slug}`}
                     className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
                   >
-                    <span>Gunakan / Fork</span>
+                    <span>Use / Fork</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

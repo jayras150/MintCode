@@ -3,8 +3,8 @@ export type PlanTier = "free" | "pro" | "team";
 export type ModelTierAlias = "mini" | "pro" | "max" | "max-fast";
 
 /**
- * Alias model netral milik platform.
- * Nama provider, base_url, dan model_id asli TIDAK pernah diekspos ke client atau respons API publik.
+ * Neutral platform-owned model aliases.
+ * Underlying provider, base_url, and real model_id are never exposed to the client or public API responses.
  */
 export interface PublicModelAlias {
   slug: ModelTierAlias;
@@ -18,28 +18,28 @@ export const PUBLIC_MODEL_ALIASES: readonly PublicModelAlias[] = [
   {
     slug: "mini",
     displayName: "Builder Fast",
-    description: "Respons cepat untuk UI standar, komponen ringan, dan iterasi harian.",
+    description: "Fast responses for standard UI, lightweight components, and daily iteration.",
     allowedPlans: ["free", "pro", "team"],
-    badge: "Gratis",
+    badge: "Free",
   },
   {
     slug: "pro",
     displayName: "Builder Pro",
-    description: "Penalaran seimbang untuk aplikasi multi-halaman, state kompleks, dan API.",
+    description: "Balanced reasoning for multi-page apps, complex state, and APIs.",
     allowedPlans: ["pro", "team"],
     badge: "Pro",
   },
   {
     slug: "max",
     displayName: "Builder Max",
-    description: "Kapasitas tertinggi untuk arsitektur full-stack, debugging dalam, dan Expo kompleks.",
+    description: "Highest capacity for full-stack architecture, deep debugging, and complex Expo apps.",
     allowedPlans: ["pro", "team"],
     badge: "Pro",
   },
   {
     slug: "max-fast",
     displayName: "Builder Max Fast",
-    description: "Kualitas flagship dengan latensi streaming rendah untuk tim produktif.",
+    description: "Flagship quality with low-latency streaming built for productive teams.",
     allowedPlans: ["team"],
     badge: "Team",
   },
@@ -52,7 +52,7 @@ export function getPublicModelBySlug(
 }
 
 /**
- * Validasi hak akses model berdasarkan paket pengguna (wajib dijalankan di server).
+ * Server-enforced model access check by user plan tier.
  */
 export function canAccessModel(
   plan: PlanTier,
@@ -68,14 +68,14 @@ export function canAccessModel(
 }
 
 /**
- * Helper gating fitur Export ZIP (wajib diblokir 403 PLAN_LOCKED untuk paket Free di backend).
+ * ZIP Export gating helper (must return 403 PLAN_LOCKED for Free tier on the backend).
  */
 export function canExportZip(plan: PlanTier): boolean {
   return plan === "pro" || plan === "team";
 }
 
 /**
- * Sanitasi objek konfigurasi model agar field sensitif server tidak pernah bocor ke client.
+ * Strip sensitive server fields before sending model options to the client.
  */
 export function sanitizePublicModelsForPlan(plan: PlanTier) {
   return PUBLIC_MODEL_ALIASES.map((m) => ({
